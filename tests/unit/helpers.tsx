@@ -5,7 +5,11 @@ import { AppProviders } from '../../src/app/AppProviders.tsx';
 import { AppRoutes } from '../../src/app/AppRoutes.tsx';
 import type { AppServices } from '../../src/app/services.tsx';
 import { StorageError } from '../../src/application/ports.ts';
-import type { PreferencesRepository, SessionRepository } from '../../src/application/ports.ts';
+import type {
+  PreferencesRepository,
+  ReplaceOptions,
+  SessionRepository,
+} from '../../src/application/ports.ts';
 import { parseCatalog } from '../../src/domain/catalog/validate.ts';
 import type { CatalogRelease } from '../../src/domain/catalog/schema.ts';
 import type { JourneySession, Preferences } from '../../src/domain/session/schema.ts';
@@ -28,8 +32,14 @@ export class MemorySessionRepository implements SessionRepository {
     if (this.failLoad) return Promise.reject(this.failLoad);
     return Promise.resolve(this.session);
   }
-  replace(session: JourneySession | null): Promise<void> {
+  replace(session: JourneySession | null, options?: ReplaceOptions): Promise<void> {
     if (this.failReplace) return Promise.reject(this.failReplace);
+    if (options && options.expectedRevision !== undefined) {
+      const stored = this.session === null ? null : (this.session.revision ?? 0);
+      if (stored !== options.expectedRevision) {
+        return Promise.reject(new StorageError('conflict', 'conflito simulado'));
+      }
+    }
     this.session = session;
     return Promise.resolve();
   }

@@ -1,6 +1,6 @@
 import type { JourneySession, Preferences } from '../domain/session/schema.ts';
 
-export type StorageErrorCode = 'unavailable' | 'quota' | 'corrupted' | 'unknown';
+export type StorageErrorCode = 'unavailable' | 'quota' | 'corrupted' | 'conflict' | 'unknown';
 
 /** Erro de persistência local com código acionável. */
 export class StorageError extends Error {
@@ -12,11 +12,19 @@ export class StorageError extends Error {
   }
 }
 
+export interface ReplaceOptions {
+  expectedRevision?: number | null;
+}
+
 /** Porta de persistência da sessão local. Adaptadores: IndexedDB (V1) e memória (testes). */
 export interface SessionRepository {
   load(): Promise<JourneySession | null>;
-  /** Substitui a sessão atual em uma única operação; null remove. Falha preserva o estado anterior. */
-  replace(session: JourneySession | null): Promise<void>;
+  /**
+   * Substitui a sessão atual em uma única operação; null remove. Falha preserva o estado anterior.
+   * Com `expectedRevision`, a gravação só ocorre se a revisão armazenada for a esperada
+   * (null = nenhuma sessão armazenada); caso contrário lança StorageError('conflict').
+   */
+  replace(session: JourneySession | null, options?: ReplaceOptions): Promise<void>;
 }
 
 /** Porta de preferências pequenas (localStorage na V1). */

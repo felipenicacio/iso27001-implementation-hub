@@ -5,13 +5,16 @@ import { useSession } from '../../app/session.tsx';
 import { NAV_ITEMS } from '../../app/navigation.ts';
 import { Button, ButtonLink } from '../../components/Button.tsx';
 import { InlineFeedback, StatusLabel } from '../../components/Feedback.tsx';
+import { useE14 } from '../../app/e14.tsx';
+import { ProgressIndicator, exerciseStatusLabel } from '../e14/common.tsx';
 import { PageHeader } from '../../components/PageHeader.tsx';
 import { formatDateTime, phasePath } from '../../shared/format.ts';
 
-/** UX01: Início. Nesta fundação não há progresso a exibir; nada é simulado. */
+/** UX01: Início. Mostra apenas o progresso real do exercício E14 (0 de 1 ou 1 de 1). */
 export function HomePage() {
   const { catalog } = useServices();
   const { state, startJourney } = useSession();
+  const { evaluation } = useE14();
   const navigate = useNavigate();
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
@@ -37,9 +40,9 @@ export function HomePage() {
 
       <div className="mb-8 flex flex-col gap-4">
         <InlineFeedback tone="info">
-          Esta é a fundação técnica do protótipo: a navegação e a estrutura da jornada já funcionam,
-          mas os conteúdos e exercícios ainda não estão disponíveis. O Hub é uma ferramenta
-          educacional e não emite certificação.
+          Este protótipo disponibiliza um exercício integrado: elaborar uma Declaração de
+          Aplicabilidade (SoA) ilustrativa, com dados fictícios. As demais etapas da jornada ainda
+          não estão disponíveis. O Hub é uma ferramenta educacional e não emite certificação.
         </InlineFeedback>
 
         {state.status === 'error' ? (
@@ -55,7 +58,9 @@ export function HomePage() {
 
         <div className="flex flex-wrap items-center gap-4">
           {session ? (
-            <ButtonLink to="/jornada">Continuar jornada</ButtonLink>
+            <ButtonLink to={evaluation.status === 'not_started' ? '/jornada' : evaluation.next.to}>
+              {evaluation.status === 'not_started' ? 'Continuar jornada' : evaluation.next.label}
+            </ButtonLink>
           ) : (
             <Button onClick={onStart} disabled={starting || state.status === 'loading'}>
               {starting ? 'Iniciando…' : 'Iniciar jornada'}
@@ -71,6 +76,22 @@ export function HomePage() {
           </p>
         </div>
       </div>
+
+      {session ? (
+        <section aria-labelledby="progresso" className="mb-8">
+          <h2 id="progresso" className="type-section-title mb-2">
+            Seu progresso
+          </h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <ProgressIndicator evaluation={evaluation} />
+            <StatusLabel>{exerciseStatusLabel(evaluation.status)}</StatusLabel>
+          </div>
+          <p className="type-meta mt-1 text-fg-muted">
+            Progresso do exercício demonstrativo. Etapa E14 integral e marco G3: não avaliados neste
+            protótipo.
+          </p>
+        </section>
+      ) : null}
 
       <section aria-labelledby="percurso" className="mb-8">
         <h2 id="percurso" className="type-section-title mb-3">

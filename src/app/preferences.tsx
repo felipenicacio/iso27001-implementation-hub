@@ -11,6 +11,8 @@ interface PreferencesValue {
   saveError: string | null;
   setTheme: (theme: Theme) => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
+  /** Relê as preferências armazenadas (após restaurar um backup). */
+  refresh: () => void;
 }
 
 const PreferencesContext = createContext<PreferencesValue | null>(null);
@@ -46,6 +48,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       saveError,
       setTheme: (t) => update({ theme: t }),
       setSidebarCollapsed: (collapsed) => update({ sidebarCollapsed: collapsed }),
+      refresh: () => setStored(services.preferences.load()),
     };
   }, [stored, theme, sidebarCollapsed, saveError, services.preferences]);
 

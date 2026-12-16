@@ -4,9 +4,11 @@ import type { BackupEnvelope, JourneySession, Preferences } from '../domain/sess
 import type { PreferencesRepository, SessionRepository } from './ports.ts';
 import { err, ok } from '../shared/result.ts';
 import type { Result } from '../shared/result.ts';
+import { checkE14Integrity } from '../domain/e14/rules.ts';
+import type { Reference } from '../domain/e14/rules.ts';
 
 /** Limite de tamanho do arquivo de backup, aplicado antes de qualquer parsing (importação segura). */
-export const MAX_BACKUP_BYTES = 1_048_576;
+export const MAX_BACKUP_BYTES = 2_097_152;
 
 export type BackupErrorCode =
   | 'too_large'
@@ -52,7 +54,7 @@ export function parseBackup(text: string): Result<BackupEnvelope, BackupError> {
   if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) {
     return err({
       code: 'too_large',
-      message: 'O arquivo excede o tamanho máximo aceito para backup (1 MB).',
+      message: 'O arquivo excede o tamanho máximo aceito para backup (2 MiB).',
     });
   }
 
@@ -101,12 +103,24 @@ export function parseBackup(text: string): Result<BackupEnvelope, BackupError> {
 export function checkBackupCompatibility(
   envelope: BackupEnvelope,
   catalog: CatalogRelease,
+  reference?: Reference,
 ): Result<BackupEnvelope, BackupError> {
   if (envelope.scope !== catalog.scope) {
     return err({
       code: 'scope_mismatch',
       message: 'Este backup pertence a outro escopo do Hub e não pode ser importado aqui.',
     });
+  }
+  // Integridade referencial do exercício (sem referências órfãs, duplicidades ou revisões futuras).
+  const e14 = envelope.session?.e14;
+  if (reference && e14) {
+    const problems = checkE14Integrity(e14, reference);
+    if (problems.length > 0) {
+      return err({
+        code: 'inconsistent',
+        message: `O backup contém registros do exercício inconsistentes (${problems.length} problema(s)). Nada foi restaurado.`,
+      });
+    }
   }
   return ok(envelope);
 }
@@ -124,7 +138,14 @@ export async function restoreBackup(envelope: BackupEnvelope, deps: RestoreDeps)
   const previousSession = await deps.sessions.load();
   const previousPreferences = deps.preferences.load();
 
-  await deps.sessions.replace(envelope.session);
+  // A revisão restaurada sempre supera a anterior, para que outra aba aberta detecte o conflito.
+  const restored = envelope.session
+    ? {
+        ...envelope.session,
+        revision: Math.max(previousSession?.revision ?? 0, envelope.session.revision ?? 0) + 1,
+      }
+    : null;
+  await deps.sessions.replace(restored);
   try {
     deps.preferences.save(envelope.preferences);
   } catch (error) {

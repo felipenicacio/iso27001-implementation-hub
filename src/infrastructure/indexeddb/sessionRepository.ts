@@ -1,7 +1,7 @@
 import { openDB } from 'idb';
 import type { DBSchema, IDBPDatabase } from 'idb';
 import { StorageError } from '../../application/ports.ts';
-import type { SessionRepository } from '../../application/ports.ts';
+import type { ReplaceOptions, SessionRepository } from '../../application/ports.ts';
 import { JourneySessionSchema } from '../../domain/session/schema.ts';
 import type { JourneySession } from '../../domain/session/schema.ts';
 
@@ -68,10 +68,23 @@ export class IndexedDbSessionRepository implements SessionRepository {
     }
   }
 
-  async replace(session: JourneySession | null): Promise<void> {
+  async replace(session: JourneySession | null, options?: ReplaceOptions): Promise<void> {
     try {
       const db = await this.open();
       const tx = db.transaction(STORE, 'readwrite');
+      if (options && options.expectedRevision !== undefined) {
+        // Leitura e escrita na mesma transação: sem janela para outra aba gravar no meio.
+        const current = (await tx.store.get(KEY)) as { revision?: number } | undefined;
+        const storedRevision = current === undefined ? null : (current.revision ?? 0);
+        if (storedRevision !== options.expectedRevision) {
+          tx.abort();
+          await tx.done.catch(() => undefined);
+          throw new StorageError(
+            'conflict',
+            'Os dados locais foram alterados em outra aba ou janela.',
+          );
+        }
+      }
       if (session === null) {
         await tx.store.delete(KEY);
       } else {

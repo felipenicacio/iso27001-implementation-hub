@@ -28,7 +28,7 @@ describe('catálogo editorial', () => {
     c.steps.push({ ...first, order: 9 });
     const result = parseCatalog(c);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.join(' ')).toContain('ID de etapa duplicado: E14');
+    if (!result.ok) expect(result.error.join(' ')).toContain(`ID de etapa duplicado: ${first.id}`);
   });
 
   it('rejeita etapa com fase inexistente', () => {
@@ -45,7 +45,7 @@ describe('catálogo editorial', () => {
   it('rejeita ordem de etapa duplicada na mesma fase', () => {
     const c = clone();
     c.steps.push({
-      id: 'E13',
+      id: 'E17',
       phaseId: 'F3',
       order: 3,
       title: 'Outra etapa',
@@ -103,16 +103,9 @@ describe('catálogo editorial', () => {
 
   it('aceita dependências orientadoras mútuas (não exigem aciclicidade)', () => {
     const c = clone();
-    c.steps.push({
-      id: 'E13',
-      phaseId: 'F3',
-      order: 2,
-      title: 'Etapa auxiliar',
-      availability: 'planned',
-    });
     c.dependencies.push(
-      { dependentStepId: 'E14', prerequisiteStepId: 'E13', kind: 'advisory', reason: 'a' },
-      { dependentStepId: 'E13', prerequisiteStepId: 'E14', kind: 'advisory', reason: 'b' },
+      { dependentStepId: 'E14', prerequisiteStepId: 'E15', kind: 'advisory', reason: 'a' },
+      { dependentStepId: 'E15', prerequisiteStepId: 'E14', kind: 'advisory', reason: 'b' },
     );
     expect(parseCatalog(c).ok).toBe(true);
   });

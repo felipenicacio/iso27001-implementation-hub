@@ -44,8 +44,8 @@ describe('AppShell e navegação', () => {
         'page',
       );
       expect(
-        screen.getByRole('heading', { name: 'Nenhum conteúdo publicado neste ambiente' }),
-      ).toBeInTheDocument();
+        screen.queryByText('Nenhum conteúdo publicado neste ambiente'),
+      ).not.toBeInTheDocument();
     }
   });
 
@@ -91,7 +91,13 @@ describe('rotas e recuperação de erro', () => {
       screen.getByRole('heading', { level: 1, name: 'Tratamento e desenho' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Marco G3: não avaliado neste protótipo/)).toBeInTheDocument();
-    expect(screen.getByText('Ainda não disponível')).toBeInTheDocument();
+    // E12, E13, E15 e E16 são informativas; somente E14 tem link.
+    expect(screen.getAllByText('Ainda não disponível')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: 'Abrir etapa' })).toHaveAttribute(
+      'href',
+      '/jornada/etapas/E14',
+    );
+    expect(screen.getByText('Exercício E14:', { exact: false })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Trilha de navegação' })).toBeInTheDocument();
   });
 
@@ -104,8 +110,15 @@ describe('rotas e recuperação de erro', () => {
     expect(screen.getByRole('link', { name: 'Buscar no Hub' })).toBeInTheDocument();
   });
 
-  it('fase inexistente e detalhes de ambientes sem conteúdo caem em UX21', () => {
-    for (const route of ['/jornada/fases/09', '/academia/AC-14', '/laboratorio/LAB-14']) {
+  it('fase inexistente e detalhes de ambientes inexistentes caem em UX21', () => {
+    for (const route of [
+      '/jornada/fases/09',
+      '/academia/AC-99',
+      '/laboratorio/LAB-99',
+      '/explorador/9.9.9',
+      '/biblioteca/BIB-99',
+      '/laboratorio/LAB-14/linhas/EX14-99',
+    ]) {
       const { unmount } = renderApp(route);
       expect(
         screen.getByRole('heading', { level: 1, name: 'Conteúdo não localizado' }),
@@ -115,7 +128,7 @@ describe('rotas e recuperação de erro', () => {
   });
 
   it('etapa conhecida mas não publicada informa indisponibilidade, sem página vazia', () => {
-    renderApp('/jornada/etapas/E14');
+    renderApp('/jornada/etapas/E15');
     expect(
       screen.getByRole('heading', { name: 'Esta etapa ainda não está disponível' }),
     ).toBeInTheDocument();
@@ -224,7 +237,7 @@ describe('busca (UX18)', () => {
     await user.type(screen.getByRole('searchbox', { name: 'Buscar no Hub' }), 'tratamento');
     await user.click(screen.getByRole('button', { name: 'Pesquisar' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Busca' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('1 resultado para “tratamento”.');
+    expect(screen.getByRole('status')).toHaveTextContent('2 resultados para “tratamento”.');
     expect(screen.getByRole('link', { name: 'Tratamento e desenho' })).toHaveAttribute(
       'href',
       '/jornada/fases/03',
@@ -238,7 +251,7 @@ describe('busca (UX18)', () => {
   });
 
   it('não lista etapas ainda não publicadas', () => {
-    renderApp('/buscar?q=E14');
+    renderApp('/buscar?q=E15');
     expect(screen.getByText(/Nenhum conteúdo disponível para este termo/)).toBeInTheDocument();
   });
 });

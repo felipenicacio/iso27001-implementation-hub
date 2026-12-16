@@ -5,7 +5,9 @@ import { Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck, Sun } f
 import { IconButton } from '../components/Button.tsx';
 import { NavList } from '../components/NavList.tsx';
 import { Sheet } from '../components/Sheet.tsx';
+import { InlineFeedback } from '../components/Feedback.tsx';
 import { usePreferences } from './preferences.tsx';
+import { useSession } from './session.tsx';
 
 /**
  * DS-01 AppShell. Breakpoints: >= 1280 sidebar de 256 px (recolhível para rail de 64 px);
@@ -13,6 +15,7 @@ import { usePreferences } from './preferences.tsx';
  */
 export function AppShell() {
   const { theme, setTheme, sidebarCollapsed, setSidebarCollapsed } = usePreferences();
+  const { conflict, reload } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
@@ -124,6 +127,17 @@ export function AppShell() {
           tabIndex={-1}
           className="mx-auto w-full max-w-[var(--hub-container-max)] px-4 py-6 md:px-5 lg:px-6 xl:px-8"
         >
+          {conflict ? (
+            <div className="mb-4">
+              <InlineFeedback tone="warning" title="Dados alterados em outra aba">
+                Os dados locais foram alterados em outra aba ou janela. Novas alterações ficam
+                bloqueadas até você atualizar.{' '}
+                <button type="button" className="link" onClick={() => void reload()}>
+                  Atualizar dados
+                </button>
+              </InlineFeedback>
+            </div>
+          ) : null}
           <Outlet />
         </main>
       </div>
