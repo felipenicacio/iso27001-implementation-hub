@@ -1,0 +1,34 @@
+{
+  "catalogVersion": "0.1.0-m1",
+  "methodologyVersion": "0.1",
+  "rulesVersion": "0.1",
+  "scope": "prototype-e14",
+  "sources": [
+    {
+      "id": "SRC-ISO27001-2022",
+      "title": "ISO/IEC 27001:2022",
+      "publisher": "ISO/IEC",
+      "edition": "2022",
+      "licenseOrUsage": "Referência bibliográfica. O texto da norma não é reproduzido neste repositório."
+    }
+  ],
+  "phases": [
+    { "id": "F1", "order": 1, "title": "Mobilização", "gateId": "G1" },
+    { "id": "F2", "order": 2, "title": "Planejamento do SGSI", "gateId": "G2" },
+    { "id": "F3", "order": 3, "title": "Tratamento e desenho", "gateId": "G3" },
+    { "id": "F4", "order": 4, "title": "Operação", "gateId": "G4" },
+    { "id": "F5", "order": 5, "title": "Avaliação e melhoria", "gateId": "G5" },
+    { "id": "F6", "order": 6, "title": "Certificação e manutenção", "gateId": "G6" }
+  ],
+  "steps": [
+    {
+      "id": "E14",
+      "phaseId": "F3",
+      "order": 3,
+      "title": "Elaborar Declaração de Aplicabilidade",
+      "availability": "planned"
+    }
+  ],
+  "relations": [],
+  "dependencies": []
+}
