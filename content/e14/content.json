@@ -1,0 +1,480 @@
+{
+  "contentVersion": "0.1",
+  "step": {
+    "id": "E14",
+    "title": "Elaborar Declaração de Aplicabilidade",
+    "references": "6.1.3",
+    "advisoryDependency": "E13",
+    "exerciseTitle": "Exercício ilustrativo E14",
+    "exerciseSummary": "Exercício educacional integrado de Declaração de Aplicabilidade (SoA), feito com exemplos independentes e sem empresa específica.",
+    "activities": [
+      "Consolidar controles necessários.",
+      "Justificar inclusão.",
+      "Declarar estado de implementação.",
+      "Justificar exclusões dos controles do Anexo A.",
+      "Revisar coerência com riscos, obrigações e plano, incluindo controles adicionais aplicáveis."
+    ],
+    "deliverable": "Declaração de Aplicabilidade (SoA) como informação documentada, controlada e versionada.",
+    "evidence": "SoA vigente, vínculo com avaliação e tratamento, evidências que sustentem estado declarado, justificativas, histórico e aprovações conforme governança.",
+    "completionCriteria": "Todos os controles necessários constam na SoA; inclusões justificadas, estados registrados e exclusões do Anexo A justificadas; consistência com riscos e operação.",
+    "auditPerspective": "O controle declarado como implementado possui evidência de execução? A exclusão é justificável?",
+    "orientation": "E13 (seleção de controles necessários e comparação com o Anexo A) é uma dependência orientadora, não um bloqueio. Neste recorte a seleção é fornecida em microexemplos independentes, sem concluir E13.",
+    "limits": [
+      "Não é uma SoA integral, avaliação profissional nem auditoria de certificação.",
+      "Não compara os 93 controles do Anexo A, não aceita riscos residuais reais e não conclui a etapa E14 integral, o marco G3 ou qualquer certificação.",
+      "Não classifica não conformidades automaticamente e não emite certificado.",
+      "Os exemplos são fragmentos independentes: não representam uma única organização nem uma seleção universal de controles."
+    ],
+    "pathway": "Percurso orientador: E14, depois AC-14 ou Explorador, LAB-14, BIB-14 quando necessário, AUD-14 e retorno a E14. A ordem de consulta é livre."
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "label": "Entendimento e reflexão",
+      "description": "Reflexão em palavras próprias sobre necessidade, inclusão/exclusão e implementação, com confirmação."
+    },
+    {
+      "id": "C02",
+      "label": "Inclusão e exclusão",
+      "description": "Os dois fragmentos obrigatórios (EX14-01 e EX14-02) registrados uma única vez, com origem, necessidade, decisão e justificativas estruturalmente coerentes."
+    },
+    {
+      "id": "C03",
+      "label": "Estado e evidências",
+      "description": "Estado definido para linhas incluídas e ausente para excluídas; declaração de implementação sustentada por evidência atual e por exame que a sustente no exemplo."
+    },
+    {
+      "id": "C04",
+      "label": "Motivo de necessidade",
+      "description": "Base e tipo de motivo registrados em cada linha, com reconhecimento de que outros controles necessários podem existir."
+    },
+    {
+      "id": "C05",
+      "label": "Revisão pelo estudante",
+      "description": "Entregável válido e checklist de revisão confirmado sobre a revisão atual (autoavaliação)."
+    },
+    {
+      "id": "C06",
+      "label": "Exame educacional",
+      "description": "Exame documental atual de cada linha registrada, com resultado, justificativa, limitações e próximo passo quando necessário."
+    }
+  ],
+  "lesson": {
+    "id": "AC-14",
+    "version": "0.1",
+    "title": "Da necessidade do controle à Declaração de Aplicabilidade",
+    "objective": "Ao finalizar a leitura, o estudante consegue explicar a função da SoA, distinguir seleção, inclusão e implementação, justificar a exclusão de uma referência do Anexo A e compreender como evidências sustentam o estado declarado.",
+    "sections": [
+      {
+        "id": "AC-14.01",
+        "title": "O que é a SoA?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A Declaração de Aplicabilidade é a informação documentada que conecta as decisões de tratamento de riscos de segurança da informação ao conjunto de controles que o SGSI considera necessário. Ela permite compreender quais controles foram determinados, as razões para a seleção, a situação da implementação e por que referências do Anexo A eventualmente não foram consideradas necessárias."
+          },
+          {
+            "type": "p",
+            "text": "A SoA não é por si só a avaliação de riscos, um plano detalhado de tratamento, uma lista de evidências ou prova de efetividade. Esses elementos se relacionam, mas possuem finalidades diferentes."
+          }
+        ]
+      },
+      {
+        "id": "AC-14.02",
+        "title": "De onde vêm os controles?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "O caminho de implementação começa pela compreensão do contexto, do escopo e dos riscos relevantes. A organização escolhe como tratar seus riscos e determina os controles necessários para sustentar as opções adotadas. A comparação com o Anexo A funciona como verificação de possíveis omissões, e não como obrigação de implantar indistintamente todos os controles de referência."
+          },
+          {
+            "type": "p",
+            "text": "Controles necessários podem ser adaptados, definidos pela própria organização ou identificados em outras fontes. Quando necessários, devem estar representados na SoA. As justificativas precisam fazer sentido diante dos objetivos do SGSI, dos riscos e das obrigações pertinentes."
+          }
+        ]
+      },
+      {
+        "id": "AC-14.03",
+        "title": "Três decisões que não são iguais",
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "Necessidade, inclusão/exclusão e implementação",
+            "headers": ["Decisão", "Pergunta orientadora", "Exemplo didático"],
+            "rows": [
+              [
+                "Necessidade",
+                "Por que este controle é necessário ou não necessário?",
+                "Uma consequência de acesso indevido requer gestão de permissões."
+              ],
+              [
+                "Inclusão/exclusão",
+                "Como representar a decisão na SoA?",
+                "Incluir o controle necessário e explicar o motivo; excluir referência do Anexo A não necessária com justificativa contextualizada."
+              ],
+              [
+                "Implementação",
+                "Qual é a situação efetivamente declarada?",
+                "Planejado, não implementado, parcialmente implementado ou implementado."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "As categorias intermediárias são convenções pedagógicas e gerenciais para melhor descrição do estado, não níveis prescritos pela norma. Estar incluído não significa estar implementado. A situação declarada não equivale a resultado de auditoria."
+          }
+        ]
+      },
+      {
+        "id": "AC-14.04",
+        "title": "Como justificar e sustentar?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Uma justificativa de inclusão descreve a necessidade, por exemplo, o risco a tratar ou a obrigação pertinente. Uma justificativa de exclusão explica por que a referência analisada não é necessária, considerando limites do escopo, dependências e decisões de risco. Dizer apenas “não aplicável”, “sem orçamento” ou “terceirizado” não demonstra esse raciocínio."
+          },
+          {
+            "type": "p",
+            "text": "Evidências de implementação podem incluir registros, observações e informações documentadas pertinentes. Uma política aprovada pode apoiar a demonstração de intenção, mas pode não demonstrar, isoladamente, que a ação prevista foi executada. Identifique o objetivo, a amostra e a limitação de cada evidência."
+          }
+        ]
+      },
+      {
+        "id": "AC-14.05",
+        "title": "Como a auditoria usará a SoA?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A SoA é uma referência importante para examinar a coerência das decisões de tratamento e o estado dos controles. O auditor pode confrontar as declarações com registros de avaliação e tratamento, comprovação de implementação, entrevistas ou observações conforme o escopo. O exame deve registrar o critério, a evidência e o que ela permite concluir."
+          },
+          {
+            "type": "p",
+            "text": "Se não houver informação suficiente, deve-se reconhecer a limitação e identificar o que ainda precisa ser examinado. Não é correto simular uma não conformidade automaticamente apenas pela ausência de um arquivo específico."
+          }
+        ]
+      }
+    ],
+    "reflectionPrompt": "Registre, em palavras próprias, a distinção entre necessidade, inclusão/exclusão e implementação, reconhecendo a função da comparação com o Anexo A e a possibilidade de controles necessários adicionais. A plataforma verifica somente o preenchimento e a sua confirmação; a adequação conceitual é autoavaliada com a orientação desta aula."
+  },
+  "explorer": [
+    {
+      "id": "EX-6.1.3",
+      "slug": "6.1.3",
+      "normativeRef": "ISO27001:2022:6.1.3",
+      "kind": "clause",
+      "kindLabel": "Requisito",
+      "title": "Tratamento de riscos de segurança da informação",
+      "reference": "6.1.3",
+      "edition": "Edição 2022, considerar a emenda 1:2024 onde pertinente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Entendimento: a organização define as respostas aos riscos, identifica controles necessários e os verifica contra o conjunto de referência do Anexo A. A SoA documenta a seleção e a situação de implementação; plano de tratamento e aceitação de riscos residuais são resultados relacionados e distintos."
+        },
+        {
+          "type": "p",
+          "text": "Para a elaboração da SoA, considerar as decisões de seleção, a comparação de referência, os motivos de inclusão, o estado dos necessários e os motivos das exclusões das referências do Anexo A."
+        },
+        {
+          "type": "p",
+          "text": "Orientação de implementação: relacionar avaliação, tratamento e necessidades; manter declarações claras, versionadas e consistentes."
+        },
+        {
+          "type": "p",
+          "text": "Perspectiva de auditoria: examinar por amostra se a necessidade foi fundamentada, se houve comparação de referência e se a declaração de implementação é sustentada."
+        }
+      ],
+      "limit": "Ficha de orientação autoral, não reprodução ou substituição da norma; consultar cópia autorizada.",
+      "related": ["EX-A.5.15", "EX-A.7.11"]
+    },
+    {
+      "id": "EX-A.5.15",
+      "slug": "A.5.15",
+      "normativeRef": "ISO27001:2022:A.5.15",
+      "kind": "control",
+      "kindLabel": "Controle",
+      "title": "Gestão de acesso (rótulo autoral)",
+      "reference": "A.5.15",
+      "edition": "Edição 2022, tema controle de acesso, categoria organizacional",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pode ser pertinente quando os riscos ou obrigações demandam restringir o acesso a informações e recursos. No exercício, o controle necessário foi previamente determinado para formalizar aprovação de acessos."
+        },
+        {
+          "type": "p",
+          "text": "Evidências ilustrativas: critério aprovado, solicitações e registros de decisões. O estado de implementação não se presume pela mera existência do controle."
+        }
+      ],
+      "limit": "Descrição de escopo pedagógico limitado. Verificar a referência na cópia autorizada antes de publicar. O rótulo é autoral, não é o texto oficial do controle.",
+      "related": ["EX-6.1.3"]
+    },
+    {
+      "id": "EX-A.7.11",
+      "slug": "A.7.11",
+      "normativeRef": "ISO27001:2022:A.7.11",
+      "kind": "control",
+      "kindLabel": "Controle",
+      "title": "Continuidade de recursos de suporte (rótulo autoral)",
+      "reference": "A.7.11",
+      "edition": "Edição 2022, tema serviços/utilidades de suporte, categoria física",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O exame de necessidade considera a relevância das indisponibilidades para o escopo e os resultados do SGSI, inclusive dependências externas. Uma referência não se torna dispensável apenas por um serviço ser terceirizado."
+        },
+        {
+          "type": "p",
+          "text": "Neste microexemplo independente, a análise pressupõe ausência demonstrada de impacto relevante nas condições delimitadas. Não generalizar essa conclusão a uma organização."
+        }
+      ],
+      "limit": "Verificar a referência e a explicação na cópia autorizada antes de publicar. O rótulo é autoral, não é o texto oficial do controle.",
+      "related": ["EX-6.1.3"]
+    }
+  ],
+  "fragments": [
+    {
+      "id": "EX14-01",
+      "optional": false,
+      "originKind": "annex_a",
+      "normativeItemId": "ISO27001:2022:A.5.15",
+      "referenceLabel": "A.5.15",
+      "shortTitle": "Gestão de acesso",
+      "premise": "necessary",
+      "needBasisRef": "EX14-01",
+      "text": "Para um processo informacional abstrato delimitado, acesso concedido sem análise poderia expor informação restrita. A decisão de tratamento do exemplo determinou procedimento de autorização prévia. Referência relacionada: A.5.15.",
+      "expected": "Controle necessário; incluir; explicar a relação entre acesso não autorizado, decisão e medida de controle. Declarar implementação com base no fragmento de evidência escolhido."
+    },
+    {
+      "id": "EX14-02",
+      "optional": false,
+      "originKind": "annex_a",
+      "normativeItemId": "ISO27001:2022:A.7.11",
+      "referenceLabel": "A.7.11",
+      "shortTitle": "Recursos de suporte",
+      "premise": "not_necessary",
+      "needBasisRef": "EX14-02",
+      "text": "Em outro recorte hipotético independente, a análise de dependências e impacto concluiu que a omissão da medida específica ligada à continuidade da utilidade analisada não compromete os resultados do SGSI naquele recorte. Não foram identificadas obrigações que a exijam nesse exemplo. Referência A.7.11.",
+      "expected": "Documentar não necessidade e justificar exclusão naquele contexto decisório. Não utilizar a exclusão como regra universal; indicar como uma condição alterada exigiria revisão."
+    },
+    {
+      "id": "EX14-03",
+      "optional": true,
+      "originKind": "additional",
+      "referenceLabel": "Controle adicional próprio",
+      "shortTitle": "Controle adicional",
+      "premise": "necessary",
+      "needBasisRef": "EX14-03",
+      "text": "Exemplo opcional, independente: a decisão de tratamento determinou uma dupla revisão de autorização em operações educacionalmente classificadas como críticas, definida como medida própria complementar.",
+      "expected": "Identificar um controle adicional autoral, necessário e incluído, relacionar o motivo a risco, obrigação ou motivo específico e declarar estado. Não afirmar ausência de correlação com referências do Anexo A."
+    }
+  ],
+  "evidences": [
+    {
+      "id": "EV14-01",
+      "fragmentId": "EX14-01",
+      "role": "procedure",
+      "title": "Regra definida",
+      "kindLabel": "Procedimento",
+      "content": "Regra sintética: para o exemplar de acesso em EX14-01, solicitações de acesso a informação restrita devem conter motivo e autorização prévia por papel aprovador; revisão do fragmento 1, dia simulado D01.",
+      "limitation": "Mostra procedimento definido; não demonstra execução."
+    },
+    {
+      "id": "EV14-02",
+      "fragmentId": "EX14-01",
+      "role": "execution_sample",
+      "title": "Amostra de execução",
+      "kindLabel": "Registro da amostra",
+      "content": "Amostra sintética: registro D02, solicitação R01, motivo registrado, papel aprovador autorizado, aprovação registrada antes da concessão; registro D03, solicitação R02, motivo ausente e acesso não concedido. Ambos pertencem ao exemplar EX14-01.",
+      "limitation": "Combinada com EV14-01, permite discutir execução na amostra e sustentação da afirmação restrita ao exemplo; não prova efetividade, abrangência de todos os acessos ou autenticidade real."
+    },
+    {
+      "id": "EV14-03",
+      "fragmentId": "EX14-01",
+      "role": "planning",
+      "title": "Planejamento",
+      "kindLabel": "Sem execução",
+      "content": "Registro sintético de planejamento: procedimento de autorização definido como ação futura; execução ainda não iniciada.",
+      "limitation": "Sustenta estado planejado no exemplo, não implementação."
+    },
+    {
+      "id": "EV14-04",
+      "fragmentId": "EX14-02",
+      "role": "exclusion_support",
+      "title": "Determinação de não necessidade",
+      "kindLabel": "Resumo de determinação",
+      "content": "Resumo sintético de determinação EX14-02: impacto da indisponibilidade da utilidade analisada, dentro dos limites do recorte, avaliado como sem efeito relevante nos resultados do SGSI; dependências analisadas; não identificada obrigação pertinente; revisão diante de mudança de dependência ou impacto.",
+      "limitation": "Apoia discussão de justificativa de exclusão apenas desse recorte. O estudante precisa explicar os limites, não copiar conclusão universal. Não é evidência operacional de controle implementado."
+    },
+    {
+      "id": "EV14-05",
+      "fragmentId": null,
+      "role": "unsupported_claim",
+      "title": "Afirmação isolada",
+      "kindLabel": "Sem sustentação",
+      "content": "Registro sintético isolado: nota “controle implantado” sem critério, registro de execução ou amostra.",
+      "limitation": "Insuficiente por si só; usado como contraste para o exame, sem gerar não conformidade automaticamente."
+    },
+    {
+      "id": "EV14-06",
+      "fragmentId": "EX14-03",
+      "role": "additional_planning",
+      "title": "Desenho de medida adicional",
+      "kindLabel": "Opcional, planejamento",
+      "content": "Registro opcional de desenho de medida adicional: revisão dupla de autorização definida como ação planejada para reduzir risco de decisão isolada em operação crítica do fragmento EX14-03. Sem execução registrada.",
+      "limitation": "Apoia estado planejado do controle adicional; não demonstra implementação."
+    }
+  ],
+  "evidenceRule": "EV14-01 com EV14-02 é uma combinação proposta de evidência para sustentar uma declaração implementada somente no recorte e na amostra especificados. EV14-01 isolada, EV14-03 ou EV14-05 como única base não sustentam implementação; EV14-03 sustenta o estado planejado em um ramo alternativo. EV14-04 não é evidência operacional de controle implementado.",
+  "lab": {
+    "id": "LAB-14",
+    "title": "Elaborar uma SoA ilustrativa",
+    "instruction": "Elabore uma SoA ilustrativa documentando os dois fragmentos de decisão independentes. Registre a necessidade, a conclusão de inclusão ou exclusão, a justificativa e o estado declarado dos controles incluídos. Se declarar implementação, relacione registros que sustentem a afirmação no exercício. Revise as justificativas, examine as evidências e registre limitações. Não utilize dados reais nem trate os exemplos como uma organização única."
+  },
+  "library": {
+    "id": "BIB-14-01",
+    "version": "0.1",
+    "title": "Modelo ilustrativo de linha de SoA e guia de preenchimento",
+    "summary": "Material educacional autoral do exercício E14, versão 0.1. Guia textual consultável; não há arquivo de planilha para baixar.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Este guia mostra como preencher cada linha da SoA ilustrativa do exercício E14. Não reproduz o formato de uma norma ou de um organismo certificador e não é uma matriz integral de 93 controles."
+      },
+      { "type": "h3", "text": "Colunas sugeridas para o exercício" },
+      {
+        "type": "table",
+        "caption": "Campos de uma linha da SoA ilustrativa",
+        "headers": ["Campo", "Finalidade"],
+        "rows": [
+          [
+            "Origem e referência",
+            "Identificar referência do Anexo A ou controle definido fora do conjunto de referência."
+          ],
+          [
+            "Necessidade e base",
+            "Registrar decisão de tratamento, risco, obrigação ou motivo pertinente."
+          ],
+          [
+            "Inclusão/exclusão",
+            "Identificar se necessário e incluído ou referência não necessária/excluída no recorte."
+          ],
+          ["Justificativa", "Explicar o contexto e coerência da decisão."],
+          [
+            "Estado declarado",
+            "Distinguir planejado, não implementado, parcialmente implementado e implementado."
+          ],
+          [
+            "Evidência e limitação",
+            "Identificar material que sustenta afirmação e limite da análise."
+          ],
+          [
+            "Revisão",
+            "Identificar revisão, resultado de checklist e próxima ação quando houver lacuna."
+          ]
+        ]
+      },
+      { "type": "h3", "text": "Exemplo ilustrativo preenchido para orientação" },
+      {
+        "type": "table",
+        "caption": "Linhas de referência (não copie mecanicamente)",
+        "headers": [
+          "Referência do fragmento",
+          "Necessidade e base",
+          "Decisão e justificativa",
+          "Estado",
+          "Evidência e limite"
+        ],
+        "rows": [
+          [
+            "EX14-01 / A.5.15",
+            "Necessário, decisão de tratamento do acesso indevido.",
+            "Incluído para estabelecer autorização prévia de acesso a informação restrita no exemplar.",
+            "Implementado apenas no ramo sintético que documenta atos executados na amostra.",
+            "EV14-01 com EV14-02; não demonstra efetividade global."
+          ],
+          [
+            "EX14-02 / A.7.11",
+            "Não necessário na condição delimitada de impacto e dependência.",
+            "Excluído no exemplo porque a análise não encontrou impacto relevante ou obrigação pertinente à medida específica; reavaliar se as condições mudarem.",
+            "Não pertinente.",
+            "EV14-04; conclusão restrita ao fragmento."
+          ],
+          [
+            "EX14-03 / medida própria complementar",
+            "Necessário, reduzir risco de decisão isolada.",
+            "Incluído se selecionado no exercício opcional e descrito de forma própria.",
+            "Planejado.",
+            "EV14-06; sem demonstração de execução."
+          ]
+        ]
+      },
+      { "type": "h3", "text": "Orientação de uso" },
+      {
+        "type": "p",
+        "text": "Não copie mecanicamente as linhas de referência. Registre a sua própria justificativa e escolha evidências compatíveis com o ramo. Em aplicação real, a SoA deve refletir escopo, resultados de tratamento, controles necessários, comparação completa com o Anexo A, decisões devidamente justificadas e informação documentada vigente."
+      }
+    ]
+  },
+  "audit": {
+    "id": "AUD-14",
+    "title": "Exame educacional do exercício E14",
+    "objective": "Examinar coerência e sustentação das declarações de cada linha registrada, com base no critério de SoA e limitando os resultados ao fragmento independente. O papel de auditor simulado examina e registra; não prescreve decisão de certificação.",
+    "criterionRef": "ISO27001:2022:6.1.3",
+    "questions": [
+      {
+        "id": "AUD14-Q01",
+        "text": "A linha identifica claramente a referência ou medida adicional e a origem?",
+        "guide": "Conferir o fragmento, a referência e a decisão.",
+        "appliesTo": "all"
+      },
+      {
+        "id": "AUD14-Q02",
+        "text": "A justificativa de inclusão ou exclusão se relaciona à necessidade e aos limites fornecidos?",
+        "guide": "Examinar a justificativa; não aceitar exclusão apenas por terceirização ou ausência de investimento.",
+        "appliesTo": "all"
+      },
+      {
+        "id": "AUD14-Q03",
+        "text": "O estado declarado é explícito e coerente com a informação disponível?",
+        "guide": "Examinar a declaração, o ramo de evidência e o registro pertinente.",
+        "appliesTo": "included"
+      },
+      {
+        "id": "AUD14-Q04",
+        "text": "Para estado implementado, existe informação de execução que sustente a afirmação restrita ao fragmento?",
+        "guide": "Examinar EV14-01 e EV14-02 ou evidência própria e suas limitações, distinguindo política e execução.",
+        "appliesTo": "implemented"
+      },
+      {
+        "id": "AUD14-Q05",
+        "text": "Para exclusão, a justificativa contempla motivo, contexto e condição de revisão quando relevante?",
+        "guide": "Examinar EX14-02, EV14-04 quando utilizado, e os limites.",
+        "appliesTo": "excluded"
+      }
+    ],
+    "conclusionGuide": "AUD14-Q06: qual conclusão educacional é sustentada pela análise e o que ainda falta? Registre resultado, justificativa, limitações e ação de aprendizagem quando insuficiente."
+  },
+  "reviewChecklist": [
+    {
+      "id": "Q-REV01",
+      "text": "Verifiquei necessidade versus inclusão ou exclusão dos fragmentos e identifiquei a referência correta."
+    },
+    {
+      "id": "Q-REV02",
+      "text": "Expliquei as justificativas em função do motivo fornecido e dos limites de cada exemplo; não usei uma decisão como regra universal."
+    },
+    {
+      "id": "Q-REV03",
+      "text": "Diferenciei o estado de implementação da inclusão e identifiquei material pertinente quando declarei implementação."
+    },
+    {
+      "id": "Q-REV04",
+      "text": "Conferi que os vínculos correspondem aos fragmentos e que controles adicionais necessários são possíveis fora do conjunto de referência."
+    },
+    {
+      "id": "Q-REV05",
+      "text": "Li as limitações da minha SoA ilustrativa e reconheço que não representa uma seleção integral de controles, nem demonstra conformidade ou certificação."
+    }
+  ]
+}
