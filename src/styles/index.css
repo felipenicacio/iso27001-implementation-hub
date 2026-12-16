@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import './tokens.generated.css';
+
+/*
+ * Mapeamento semântico: tokens do Design System (design-system/tokens.json) para utilitários Tailwind.
+ * Nenhuma tela deve usar cores arbitrárias; usar somente os nomes abaixo.
+ *   bg-background  surface  text-fg (text-primary)  text-fg-muted (text-secondary)
+ *   border-line (border, decorativa)  border-control (border-control)
+ *   bg-primary / text-on-primary / bg-primary-hover  bg-selected (selected-surface)
+ */
+@theme inline {
+  --color-background: var(--hub-background);
+  --color-surface: var(--hub-surface);
+  --color-fg: var(--hub-text-primary);
+  --color-fg-muted: var(--hub-text-secondary);
+  --color-line: var(--hub-border);
+  --color-control: var(--hub-border-control);
+  --color-primary: var(--hub-primary);
+  --color-on-primary: var(--hub-on-primary);
+  --color-primary-hover: var(--hub-primary-hover);
+  --color-selected: var(--hub-selected-surface);
+  --color-accent: var(--hub-accent);
+  --color-success: var(--hub-success);
+  --color-success-surface: var(--hub-success-surface);
+  --color-warning: var(--hub-warning);
+  --color-warning-surface: var(--hub-warning-surface);
+  --color-error: var(--hub-error);
+  --color-error-surface: var(--hub-error-surface);
+  --color-focus: var(--hub-focus);
+  --color-focus-gap: var(--hub-focus-gap);
+  --color-disabled: var(--hub-disabled-text);
+  --color-overlay: var(--hub-overlay);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --radius-control: var(--hub-radius-control);
+  --radius-panel: var(--hub-radius-panel);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--hub-background);
+    color: var(--hub-text-primary);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--hub-type-body-ui-size);
+    line-height: var(--hub-type-body-ui-lh);
+  }
+
+  /* Foco: anel externo de 2 px, afastado 2 px (spec DS seção 2.1). */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Separação interna entre anel e botão preenchido (token focus-gap). */
+  .btn-primary:focus-visible {
+    box-shadow: 0 0 0 2px var(--hub-focus-gap);
+  }
+
+  dialog.sheet::backdrop {
+    background: var(--hub-overlay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .type-page-title {
+    font-size: var(--hub-type-page-title-size);
+    font-weight: var(--hub-type-page-title-weight);
+    line-height: var(--hub-type-page-title-lh);
+  }
+  .type-section-title {
+    font-size: var(--hub-type-section-title-size);
+    font-weight: var(--hub-type-section-title-weight);
+    line-height: var(--hub-type-section-title-lh);
+  }
+  .type-subsection-title {
+    font-size: var(--hub-type-subsection-title-size);
+    font-weight: var(--hub-type-subsection-title-weight);
+    line-height: var(--hub-type-subsection-title-lh);
+  }
+  .type-body-reading {
+    font-size: var(--hub-type-body-reading-size);
+    font-weight: var(--hub-type-body-reading-weight);
+    line-height: var(--hub-type-body-reading-lh);
+  }
+  .type-label {
+    font-size: var(--hub-type-label-size);
+    font-weight: var(--hub-type-label-weight);
+    line-height: var(--hub-type-label-lh);
+  }
+  .type-meta {
+    font-size: var(--hub-type-meta-size);
+    font-weight: var(--hub-type-meta-weight);
+    line-height: var(--hub-type-meta-lh);
+  }
+  .reading {
+    max-width: var(--hub-reading-max);
+  }
+  /* Links no corpo de leitura: sublinhado além da cor. */
+  .link {
+    color: var(--hub-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--hub-primary-hover);
+  }
+}

@@ -1,0 +1,108 @@
+/* ARQUIVO GERADO por scripts/build-tokens.mjs. Não editar manualmente.
+   Fonte canônica: design-system/tokens.json (versão 0.1). */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --hub-background: #F8FAFC;
+  --hub-surface: #FFFFFF;
+  --hub-text-primary: #0F172A;
+  --hub-text-secondary: #475569;
+  --hub-border: #CBD5E1;
+  --hub-border-control: #64748B;
+  --hub-primary: #1D4ED8;
+  --hub-on-primary: #FFFFFF;
+  --hub-primary-hover: #1E40AF;
+  --hub-selected-surface: #DBEAFE;
+  --hub-accent: #0F766E;
+  --hub-success: #166534;
+  --hub-success-surface: #DCFCE7;
+  --hub-warning: #92400E;
+  --hub-warning-surface: #FEF3C7;
+  --hub-error: #B91C1C;
+  --hub-error-surface: #FEE2E2;
+  --hub-focus: #2563EB;
+  --hub-focus-gap: #FFFFFF;
+  --hub-disabled-text: #475569;
+  --hub-overlay: rgba(15,23,42,0.48);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --hub-background: #0B1220;
+  --hub-surface: #111C2E;
+  --hub-text-primary: #F1F5F9;
+  --hub-text-secondary: #CBD5E1;
+  --hub-border: #334155;
+  --hub-border-control: #64748B;
+  --hub-primary: #93C5FD;
+  --hub-on-primary: #0B1220;
+  --hub-primary-hover: #BFDBFE;
+  --hub-selected-surface: #1E3A5F;
+  --hub-accent: #5EEAD4;
+  --hub-success: #86EFAC;
+  --hub-success-surface: #143528;
+  --hub-warning: #FCD34D;
+  --hub-warning-surface: #422B15;
+  --hub-error: #FCA5A5;
+  --hub-error-surface: #42232B;
+  --hub-focus: #93C5FD;
+  --hub-focus-gap: #111C2E;
+  --hub-disabled-text: #CBD5E1;
+  --hub-overlay: rgba(0,0,0,0.60);
+}
+
+:root {
+  --hub-type-page-title-size: 2rem;
+  --hub-type-section-title-size: 1.5rem;
+  --hub-type-subsection-title-size: 1.125rem;
+  --hub-type-body-reading-size: 1rem;
+  --hub-type-body-ui-size: 0.9375rem;
+  --hub-type-label-size: 0.875rem;
+  --hub-type-meta-size: 0.875rem;
+  --hub-type-page-title-weight: 700;
+  --hub-type-page-title-lh: 1.2;
+  --hub-type-section-title-weight: 600;
+  --hub-type-section-title-lh: 1.3;
+  --hub-type-subsection-title-weight: 600;
+  --hub-type-subsection-title-lh: 1.4;
+  --hub-type-body-reading-weight: 400;
+  --hub-type-body-reading-lh: 1.6;
+  --hub-type-body-ui-weight: 400;
+  --hub-type-body-ui-lh: 1.5;
+  --hub-type-label-weight: 600;
+  --hub-type-label-lh: 1.4;
+  --hub-type-meta-weight: 400;
+  --hub-type-meta-lh: 1.4;
+  --hub-space-4: 0.25rem;
+  --hub-space-8: 0.5rem;
+  --hub-space-12: 0.75rem;
+  --hub-space-16: 1rem;
+  --hub-space-24: 1.5rem;
+  --hub-space-32: 2rem;
+  --hub-space-48: 3rem;
+  --hub-space-64: 4rem;
+  --hub-radius-control: 0.5rem;
+  --hub-radius-panel: 0.75rem;
+  --hub-motion-fast: 120ms;
+  --hub-motion-base: 200ms;
+  --hub-container-max: 80rem;
+  --hub-sidebar-open: 16rem;
+  --hub-sidebar-rail: 4rem;
+  --hub-header-desktop: 4rem;
+  --hub-header-mobile: 3.5rem;
+  --hub-reading-max: 72ch;
+  --hub-control-height: 2.75rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+  --hub-type-page-title-size: 1.625rem;
+  --hub-type-section-title-size: 1.375rem;
+  --hub-type-subsection-title-size: 1.125rem;
+  --hub-type-body-reading-size: 1rem;
+  --hub-type-body-ui-size: 0.9375rem;
+  --hub-type-label-size: 0.875rem;
+  --hub-type-meta-size: 0.8125rem;
+  }
+}
