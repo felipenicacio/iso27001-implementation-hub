@@ -28,37 +28,46 @@ export function ContentBlocks({ blocks }: { blocks: Block[] }) {
               </ul>
             );
           case 'table':
+            // Largura estreita: cada linha vira um registro empilhado com rótulos (DS-22),
+            // sem rolagem horizontal; papéis ARIA preservam a semântica de tabela.
             return (
-              <div key={index} className="overflow-x-auto">
-                <table className="type-body-ui w-full min-w-[32rem] border-collapse text-left">
-                  <caption className="type-meta pb-2 text-left text-fg-muted">
-                    {block.caption}
-                  </caption>
-                  <thead>
-                    <tr>
-                      {block.headers.map((h) => (
-                        <th
-                          key={h}
-                          scope="col"
-                          className="type-label border border-line bg-selected px-3 py-2 align-top"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {block.rows.map((row, r) => (
-                      <tr key={r}>
-                        {row.map((cell, c) => (
-                          <td key={c} className="border border-line px-3 py-2 align-top">
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
+              <div key={index} role="table" aria-label={block.caption} className="type-body-ui">
+                <p className="type-meta pb-2 text-left text-fg-muted">{block.caption}</p>
+                <div role="rowgroup" className="sr-only md:not-sr-only">
+                  <div role="row" className="md:grid md:grid-flow-col md:auto-cols-fr">
+                    {block.headers.map((h) => (
+                      <div
+                        key={h}
+                        role="columnheader"
+                        className="type-label border border-line bg-selected px-3 py-2"
+                      >
+                        {h}
+                      </div>
                     ))}
-                  </tbody>
-                </table>
+                  </div>
+                </div>
+                <div role="rowgroup">
+                  {block.rows.map((row, r) => (
+                    <div
+                      key={r}
+                      role="row"
+                      className="mb-3 border border-line md:mb-0 md:grid md:grid-flow-col md:auto-cols-fr md:border-0"
+                    >
+                      {row.map((cell, c) => (
+                        <div
+                          key={c}
+                          role="cell"
+                          className="min-w-0 border-b border-line px-3 py-2 last:border-b-0 md:border md:border-t-0"
+                        >
+                          <span className="type-label block text-fg-muted md:sr-only">
+                            {block.headers[c]}
+                          </span>
+                          {cell}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             );
         }

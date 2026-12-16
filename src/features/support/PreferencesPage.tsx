@@ -239,7 +239,7 @@ export function PreferencesPage() {
                   void onFile(event.target.files?.[0]);
                   event.target.value = '';
                 }}
-                className="type-body-ui"
+                className="type-body-ui w-full max-w-full min-w-0"
               />
             </div>
           </div>
