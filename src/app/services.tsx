@@ -4,6 +4,7 @@ import type { PreferencesRepository, SessionRepository } from '../application/po
 import { buildSearchIndex } from '../application/search.ts';
 import type { SearchEntry } from '../application/search.ts';
 import type { CatalogRelease } from '../domain/catalog/schema.ts';
+import { loadE14Content } from './e14Content.ts';
 import { IndexedDbSessionRepository } from '../infrastructure/indexeddb/sessionRepository.ts';
 import { LocalStoragePreferencesRepository } from '../infrastructure/localstorage/preferencesRepository.ts';
 
@@ -39,7 +40,10 @@ export function ServicesProvider({
   children: ReactNode;
 }) {
   const value = useMemo<ServicesValue>(
-    () => ({ ...services, searchIndex: buildSearchIndex(services.catalog) }),
+    () => ({
+      ...services,
+      searchIndex: buildSearchIndex(services.catalog, loadE14Content(services.catalog)),
+    }),
     [services],
   );
   return <ServicesContext value={value}>{children}</ServicesContext>;

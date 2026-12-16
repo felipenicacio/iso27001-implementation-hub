@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "0.1.0-m1",
+  "catalogVersion": "0.2.0-m2",
   "methodologyVersion": "0.1",
   "rulesVersion": "0.1",
   "scope": "prototype-e14",
@@ -9,26 +9,197 @@
       "title": "ISO/IEC 27001:2022",
       "publisher": "ISO/IEC",
       "edition": "2022",
+      "url": "https://www.iso.org/standard/27001",
       "licenseOrUsage": "Referência bibliográfica. O texto da norma não é reproduzido neste repositório."
+    },
+    {
+      "id": "SRC-ISO27001-AMD1-2024",
+      "title": "ISO/IEC 27001:2022/Amd 1:2024",
+      "publisher": "ISO/IEC",
+      "edition": "2024",
+      "url": "https://www.iso.org/standard/88435.html",
+      "licenseOrUsage": "Referência bibliográfica da emenda. Texto não reproduzido."
+    },
+    {
+      "id": "SRC-ISO27002-2022",
+      "title": "ISO/IEC 27002:2022",
+      "publisher": "ISO/IEC",
+      "edition": "2022",
+      "url": "https://www.iso.org/standard/75652.html",
+      "licenseOrUsage": "Orientação sobre controles, não norma de certificação do SGSI. Texto não reproduzido."
+    },
+    {
+      "id": "SRC-APG-SOA-2022",
+      "title": "Nota do ISO/IEC 27001 Auditing Practices Group sobre a SoA",
+      "publisher": "ISO/IEC JTC 1/SC 27/WG 1",
+      "edition": "10/09/2022",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27-WG1_N3298_Auditing%20Practices%20Note%20-%20SoA.pdf",
+      "licenseOrUsage": "Orientação educacional publicada no site do comitê, expressamente não endossada pela ISO/IEC Subcomissão. Usada apenas para contextualização."
+    },
+    {
+      "id": "SRC-ANSI-27002-PREVIEW",
+      "title": "Prévia autorizada da ISO/IEC 27002:2022 (ANSI Webstore)",
+      "publisher": "ANSI",
+      "edition": "2022",
+      "url": "https://webstore.ansi.org/preview-pages/ISO/preview_ISO%2BIEC%2B27002-2022.pdf",
+      "licenseOrUsage": "Prévia oficial usada para verificar referências. Texto dos controles não reproduzido."
     }
   ],
   "phases": [
-    { "id": "F1", "order": 1, "title": "Mobilização", "gateId": "G1" },
-    { "id": "F2", "order": 2, "title": "Planejamento do SGSI", "gateId": "G2" },
-    { "id": "F3", "order": 3, "title": "Tratamento e desenho", "gateId": "G3" },
-    { "id": "F4", "order": 4, "title": "Operação", "gateId": "G4" },
-    { "id": "F5", "order": 5, "title": "Avaliação e melhoria", "gateId": "G5" },
-    { "id": "F6", "order": 6, "title": "Certificação e manutenção", "gateId": "G6" }
+    {
+      "id": "F1",
+      "order": 1,
+      "title": "Mobilização",
+      "gateId": "G1"
+    },
+    {
+      "id": "F2",
+      "order": 2,
+      "title": "Planejamento do SGSI",
+      "gateId": "G2"
+    },
+    {
+      "id": "F3",
+      "order": 3,
+      "title": "Tratamento e desenho",
+      "gateId": "G3"
+    },
+    {
+      "id": "F4",
+      "order": 4,
+      "title": "Operação",
+      "gateId": "G4"
+    },
+    {
+      "id": "F5",
+      "order": 5,
+      "title": "Avaliação e melhoria",
+      "gateId": "G5"
+    },
+    {
+      "id": "F6",
+      "order": 6,
+      "title": "Certificação e manutenção",
+      "gateId": "G6"
+    }
   ],
   "steps": [
+    {
+      "id": "E12",
+      "phaseId": "F3",
+      "order": 1,
+      "title": "Decidir tratamento",
+      "availability": "planned"
+    },
+    {
+      "id": "E13",
+      "phaseId": "F3",
+      "order": 2,
+      "title": "Determinar controles necessários",
+      "availability": "planned"
+    },
     {
       "id": "E14",
       "phaseId": "F3",
       "order": 3,
-      "title": "Elaborar Declaração de Aplicabilidade",
+      "title": "Elaborar SoA",
+      "availability": "available"
+    },
+    {
+      "id": "E15",
+      "phaseId": "F3",
+      "order": 4,
+      "title": "Plano de tratamento e aceitação",
+      "availability": "planned"
+    },
+    {
+      "id": "E16",
+      "phaseId": "F3",
+      "order": 5,
+      "title": "Desenhar processos e documentação",
       "availability": "planned"
     }
   ],
-  "relations": [],
-  "dependencies": []
+  "relations": [
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "content",
+      "toId": "AC-14",
+      "relationKind": "aprendizagem",
+      "relationRole": "primary"
+    },
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "normative",
+      "toId": "EX-6.1.3",
+      "relationKind": "referencia_normativa",
+      "relationRole": "normative_reference"
+    },
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "normative",
+      "toId": "EX-A.5.15",
+      "relationKind": "referencia_normativa",
+      "relationRole": "normative_reference"
+    },
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "normative",
+      "toId": "EX-A.7.11",
+      "relationKind": "referencia_normativa",
+      "relationRole": "normative_reference"
+    },
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "activity",
+      "toId": "LAB-14",
+      "relationKind": "pratica",
+      "relationRole": "primary"
+    },
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "resource",
+      "toId": "BIB-14-01",
+      "relationKind": "apoio",
+      "relationRole": "complementary"
+    },
+    {
+      "fromKind": "step",
+      "fromId": "E14",
+      "toKind": "audit_guide",
+      "toId": "AUD-14",
+      "relationKind": "exame",
+      "relationRole": "complementary"
+    },
+    {
+      "fromKind": "normative",
+      "fromId": "EX-6.1.3",
+      "toKind": "normative",
+      "toId": "EX-A.5.15",
+      "relationKind": "exemplifica",
+      "relationRole": "contextual"
+    },
+    {
+      "fromKind": "normative",
+      "fromId": "EX-6.1.3",
+      "toKind": "normative",
+      "toId": "EX-A.7.11",
+      "relationKind": "exemplifica",
+      "relationRole": "contextual"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependentStepId": "E14",
+      "prerequisiteStepId": "E13",
+      "kind": "advisory",
+      "reason": "Seleção de controles necessários e comparação com o Anexo A. Neste recorte a seleção é fornecida em microexemplos independentes."
+    }
+  ]
 }

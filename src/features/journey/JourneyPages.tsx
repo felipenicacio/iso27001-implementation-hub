@@ -3,6 +3,9 @@ import { useServices } from '../../app/services.tsx';
 import { ButtonLink } from '../../components/Button.tsx';
 import { EmptyState, StatusLabel } from '../../components/Feedback.tsx';
 import { Breadcrumb, PageHeader } from '../../components/PageHeader.tsx';
+import { StepE14Page } from '../e14/StepE14Page.tsx';
+import { ProgressIndicator } from '../e14/common.tsx';
+import { useE14 } from '../../app/e14.tsx';
 import { NotFoundPage } from '../support/NotFoundPage.tsx';
 import { phasePath } from '../../shared/format.ts';
 
@@ -13,7 +16,7 @@ export function JourneyPage() {
     <>
       <PageHeader
         title="Jornada de Implementação"
-        description="Metodologia em seis fases e 32 etapas previstas. Nesta fundação técnica, apenas a estrutura das fases é informativa."
+        description="Metodologia em seis fases e 32 etapas previstas. Neste recorte do protótipo, somente a etapa E14 está disponível, com um exercício demonstrativo."
       />
       <ol className="divide-y divide-line rounded-panel border border-line bg-surface">
         {catalog.phases.map((phase) => (
@@ -42,6 +45,7 @@ export function JourneyPage() {
 /** UX03: detalhe da fase. Etapas não disponíveis aparecem como informação, sem link falso. */
 export function PhasePage() {
   const { catalog } = useServices();
+  const { evaluation } = useE14();
   const { order } = useParams();
   const phase = catalog.phases.find((p) => String(p.order).padStart(2, '0') === order);
   if (!phase) return <NotFoundPage />;
@@ -57,6 +61,16 @@ export function PhasePage() {
       <p className="type-body-ui mb-6 text-fg-muted">
         Marco {phase.gateId}: não avaliado neste protótipo.
       </p>
+
+      {steps.some((s) => s.id === 'E14') ? (
+        <div className="mb-6">
+          <ProgressIndicator evaluation={evaluation} />
+          <p className="type-meta text-fg-muted">
+            Progresso do exercício demonstrativo. A etapa E14 integral não é avaliada neste
+            protótipo.
+          </p>
+        </div>
+      ) : null}
 
       <section aria-labelledby="etapas">
         <h2 id="etapas" className="type-section-title mb-3">
@@ -106,6 +120,7 @@ export function StepPage() {
   const { stepId } = useParams();
   const step = catalog.steps.find((s) => s.id === stepId);
   if (!step) return <NotFoundPage />;
+  if (step.id === 'E14' && step.availability === 'available') return <StepE14Page />;
   const phase = catalog.phases.find((p) => p.id === step.phaseId);
 
   const crumbs = [

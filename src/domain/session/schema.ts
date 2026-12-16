@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ScopeSchema } from '../catalog/schema.ts';
+import { E14StateSchema } from '../e14/schema.ts';
 
 /** Versão do schema de persistência local (independente de catalogVersion). */
 export const STORAGE_SCHEMA_VERSION = 1;
@@ -19,6 +20,10 @@ export const JourneySessionSchema = z.strictObject({
     .regex(/^E(0[1-9]|[12][0-9]|3[0-2])$/)
     .optional(),
   lastRoute: z.string().startsWith('/').max(200).optional(),
+  /** Contador de gravações, usado para detectar alterações concorrentes em outra aba. */
+  revision: z.number().int().min(0).optional(),
+  /** Estado do exercício E14 (recorte prototype-e14). Ausente em sessões criadas no M1. */
+  e14: E14StateSchema.optional(),
 });
 export type JourneySession = z.infer<typeof JourneySessionSchema>;
 
