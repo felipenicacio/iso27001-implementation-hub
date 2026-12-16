@@ -426,12 +426,10 @@ export function evaluateExercise(state: E14State, ref: Reference): ExerciseEvalu
 
   // C02
   let structureOk = true;
-  for (const id of REQUIRED_FRAGMENTS) {
-    const line = byId.get(id);
-    if (!line) {
-      structureOk = false;
-      reasons.C02.push({ text: MESSAGES['V-E14-01'], to: routes.labLine(id) });
-    }
+  const missing = REQUIRED_FRAGMENTS.find((id) => !byId.has(id));
+  if (missing) {
+    structureOk = false;
+    reasons.C02.push({ text: MESSAGES['V-E14-01'], to: routes.labLine(missing) });
   }
   for (const line of lines) {
     const errors = validateLine(line, state, ref, 'register').filter((i) => i.severity === 'error');

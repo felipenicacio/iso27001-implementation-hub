@@ -26,6 +26,17 @@ export function StepE14Page() {
   const [confirming, setConfirming] = useState(false);
   const [reopening, setReopening] = useState(false);
 
+  // Com pendências, a verificação mostra o motivo de cada critério em vez de uma ação inerte.
+  const verify = async () => {
+    if (evaluation.status === 'ready') {
+      setIssues([]);
+      setConfirming(true);
+      return;
+    }
+    const result = await run((s, deps) => confirmCompletion(s, reference, deps));
+    setIssues(result.ok ? [] : result.error);
+  };
+
   const confirm = async () => {
     setConfirming(false);
     const result = await run((s, deps) => confirmCompletion(s, reference, deps));
@@ -146,12 +157,7 @@ export function StepE14Page() {
                   : 'A conclusão fica disponível quando os seis critérios estiverem atendidos.'}
               </p>
               <div>
-                <Button
-                  onClick={() => setConfirming(true)}
-                  disabled={evaluation.status !== 'ready'}
-                >
-                  Confirmar conclusão do exercício
-                </Button>
+                <Button onClick={verify}>Verificar e concluir exercício</Button>
               </div>
             </>
           )}

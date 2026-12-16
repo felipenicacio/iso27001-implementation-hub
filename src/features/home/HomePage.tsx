@@ -106,7 +106,16 @@ export function HomePage() {
               <Link to={phasePath(phase.order)} className="link type-label">
                 {phase.title}
               </Link>
-              <StatusLabel>Estrutura informativa</StatusLabel>
+              {phase.order === 3 ? (
+                <span className="flex flex-wrap items-center gap-3">
+                  <StatusLabel>E14 disponível</StatusLabel>
+                  <Link to="/jornada/etapas/E14" className="link">
+                    Abrir exercício E14
+                  </Link>
+                </span>
+              ) : (
+                <StatusLabel>Estrutura informativa</StatusLabel>
+              )}
             </li>
           ))}
         </ol>

@@ -259,7 +259,11 @@ function LessonContent() {
             </Button>
             <Button onClick={() => save(true)}>Confirmar reflexão</Button>
           </div>
-          <SaveStatusLabel status={saveStatus} error={saveError} />
+          <SaveStatusLabel
+            status={saveStatus}
+            error={saveError}
+            dirty={text.trim() !== (stored?.text ?? '')}
+          />
           <p className="type-meta text-fg-muted">
             A plataforma verifica apenas o preenchimento e a confirmação; a adequação conceitual é
             autoavaliada.

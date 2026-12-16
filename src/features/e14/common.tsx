@@ -1,4 +1,5 @@
 import { CheckCircle2, Circle, Loader2, TriangleAlert } from 'lucide-react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useE14 } from '../../app/e14.tsx';
 import type { SaveStatus } from '../../app/e14.tsx';
@@ -41,9 +42,20 @@ export const CONCLUSION_LABELS: Record<ConclusionKind, string> = {
 };
 export const ANSWER_LABELS = { sufficient: 'Suficiente', insufficient: 'Insuficiente' } as const;
 
-export function SaveStatusLabel({ status, error }: { status: SaveStatus; error: string | null }) {
-  const text =
-    status === 'saving'
+export function SaveStatusLabel({
+  status,
+  error,
+  dirty = false,
+}: {
+  status: SaveStatus;
+  error: string | null;
+  /** Há alterações no formulário que ainda não foram salvas neste navegador. */
+  dirty?: boolean;
+}) {
+  useUnsavedWarning(dirty);
+  const text = dirty
+    ? 'Alterações ainda não salvas.'
+    : status === 'saving'
       ? 'Salvando neste navegador…'
       : status === 'saved'
         ? 'Salvo neste navegador.'
@@ -64,6 +76,18 @@ export function SaveStatusLabel({ status, error }: { status: SaveStatus; error: 
       <span>{text}</span>
     </p>
   );
+}
+
+/** Avisa ao fechar ou recarregar a aba com alterações não salvas (navegação interna mantém o formulário). */
+function useUnsavedWarning(dirty: boolean) {
+  useEffect(() => {
+    if (!dirty) return;
+    const handler = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [dirty]);
 }
 
 export function ProgressIndicator({ evaluation }: { evaluation: ExerciseEvaluation }) {

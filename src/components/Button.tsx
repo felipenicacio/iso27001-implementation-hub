@@ -7,7 +7,8 @@ const base =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 font-semibold transition-colors duration-[120ms] disabled:cursor-not-allowed disabled:text-disabled';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'btn-primary bg-primary text-on-primary hover:bg-primary-hover',
+  primary:
+    'btn-primary bg-primary text-on-primary hover:bg-primary-hover disabled:border disabled:border-control disabled:bg-selected disabled:hover:bg-selected',
   secondary: 'border border-control bg-surface text-fg hover:bg-selected',
   quiet: 'text-primary underline underline-offset-4 hover:text-primary-hover',
 };

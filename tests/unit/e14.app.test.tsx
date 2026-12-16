@@ -285,12 +285,25 @@ describe('E14-T21/T22 backup e restauração', () => {
   });
 });
 
+describe('Etapa E14 com pendências', () => {
+  it('verificar mostra o motivo de cada critério pendente e não conclui', async () => {
+    const user = userEvent.setup();
+    const repo = new MemorySessionRepository();
+    renderApp('/jornada/etapas/E14', makeServices({ sessions: repo }));
+    await user.click(await screen.findByRole('button', { name: 'Verificar e concluir exercício' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Critério C01 pendente');
+    expect(alert).toHaveTextContent('Critério C06 pendente');
+    expect(repo.session).toBeNull();
+  });
+});
+
 describe('Etapa E14 com exercício pronto', () => {
   it('conclusão exige confirmação explícita e mostra 1 de 1 apenas do exercício', async () => {
     const user = userEvent.setup();
     const repo = new MemorySessionRepository(sessionWith(readyState().state));
     renderApp('/jornada/etapas/E14', makeServices({ sessions: repo }));
-    const button = await screen.findByRole('button', { name: 'Confirmar conclusão do exercício' });
+    const button = await screen.findByRole('button', { name: 'Verificar e concluir exercício' });
     await waitFor(() => expect(button).toBeEnabled());
     expect(progressText()).toBe('Exercício E14: 0 de 1');
     await user.click(button);

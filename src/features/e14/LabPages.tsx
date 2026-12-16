@@ -205,7 +205,13 @@ function LabContent() {
       </div>
       <RelatedContent
         items={[
+          { label: 'Etapa E14: Elaborar SoA', to: routes.e14, kind: 'Jornada' },
           { label: content.lesson.title, to: routes.lesson, kind: 'Academia' },
+          ...content.explorer.map((e) => ({
+            label: `${e.reference} ${e.title}`,
+            to: routes.explorerEntry(e.slug),
+            kind: 'Explorador',
+          })),
           { label: content.library.title, to: routes.libraryResource, kind: 'Biblioteca' },
           { label: content.audit.title, to: routes.audit, kind: 'Auditoria' },
         ]}
@@ -290,6 +296,8 @@ function LabLineContent() {
     } else setIssues(result.error);
   };
 
+  const baseline = existing ? lineToInput(existing) : blankLineInput(fragment.id);
+  const dirty = JSON.stringify(baseline) !== JSON.stringify(form);
   const included = form.inclusionState === 'included';
   return (
     <>
@@ -462,7 +470,7 @@ function LabLineContent() {
             </Button>
           ) : null}
         </div>
-        <SaveStatusLabel status={saveStatus} error={saveError} />
+        <SaveStatusLabel status={saveStatus} error={saveError} dirty={dirty} />
         {existing ? (
           <p className="type-meta text-fg-muted">
             <StatusLabel>
